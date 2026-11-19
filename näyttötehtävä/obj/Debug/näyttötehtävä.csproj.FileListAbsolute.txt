@@ -1,0 +1,10 @@
+C:\Users\s5lele01\source\repos\näyttötehtävä\näyttötehtävä\bin\Debug\näyttötehtävä.exe.config
+C:\Users\s5lele01\source\repos\näyttötehtävä\näyttötehtävä\bin\Debug\näyttötehtävä.exe
+C:\Users\s5lele01\source\repos\näyttötehtävä\näyttötehtävä\bin\Debug\näyttötehtävä.pdb
+C:\Users\s5lele01\source\repos\näyttötehtävä\näyttötehtävä\obj\Debug\näyttötehtävä.csproj.AssemblyReference.cache
+C:\Users\s5lele01\source\repos\näyttötehtävä\näyttötehtävä\obj\Debug\näyttötehtävä.Form1.resources
+C:\Users\s5lele01\source\repos\näyttötehtävä\näyttötehtävä\obj\Debug\näyttötehtävä.Properties.Resources.resources
+C:\Users\s5lele01\source\repos\näyttötehtävä\näyttötehtävä\obj\Debug\näyttötehtävä.csproj.GenerateResource.cache
+C:\Users\s5lele01\source\repos\näyttötehtävä\näyttötehtävä\obj\Debug\näyttötehtävä.csproj.CoreCompileInputs.cache
+C:\Users\s5lele01\source\repos\näyttötehtävä\näyttötehtävä\obj\Debug\näyttötehtävä.exe
+C:\Users\s5lele01\source\repos\näyttötehtävä\näyttötehtävä\obj\Debug\näyttötehtävä.pdb
