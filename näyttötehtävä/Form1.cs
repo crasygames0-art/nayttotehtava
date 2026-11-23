@@ -34,6 +34,10 @@ namespace näyttötehtävä
         {
             List1.Items.Add(txtbox.Text + "  (" + Date.Text + ")");
             txtbox.Clear();
+
+            DateTime selectedDate = Calendar.SelectionStart.Date;
+            Calendar.AddBoldedDate(selectedDate);
+            Calendar.UpdateBoldedDates();
         }
 
         private void Date_Click(object sender, EventArgs e)
@@ -48,6 +52,9 @@ namespace näyttötehtävä
 
         string date = "";
 
-        
+        private void Delete_Click(object sender, EventArgs e)
+        {
+            List1.Items.RemoveAt(List1.SelectedIndex);
+        }
     }
 }

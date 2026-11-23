@@ -33,6 +33,7 @@
             this.Save = new System.Windows.Forms.Button();
             this.Date = new System.Windows.Forms.Label();
             this.List1 = new System.Windows.Forms.ListBox();
+            this.Delete = new System.Windows.Forms.Button();
             this.SuspendLayout();
             // 
             // Calendar
@@ -63,7 +64,7 @@
             // Date
             // 
             this.Date.AutoSize = true;
-            this.Date.Location = new System.Drawing.Point(208, 227);
+            this.Date.Location = new System.Drawing.Point(305, 230);
             this.Date.Name = "Date";
             this.Date.Size = new System.Drawing.Size(46, 20);
             this.Date.TabIndex = 3;
@@ -80,9 +81,20 @@
             this.List1.TabIndex = 4;
             this.List1.SelectedIndexChanged += new System.EventHandler(this.List1_SelectedIndexChanged);
             // 
+            // Delete
+            // 
+            this.Delete.Location = new System.Drawing.Point(208, 224);
+            this.Delete.Name = "Delete";
+            this.Delete.Size = new System.Drawing.Size(91, 26);
+            this.Delete.TabIndex = 5;
+            this.Delete.Text = "Poista";
+            this.Delete.UseVisualStyleBackColor = true;
+            this.Delete.Click += new System.EventHandler(this.Delete_Click);
+            // 
             // Form1
             // 
             this.ClientSize = new System.Drawing.Size(787, 534);
+            this.Controls.Add(this.Delete);
             this.Controls.Add(this.List1);
             this.Controls.Add(this.Date);
             this.Controls.Add(this.Save);
@@ -101,6 +113,7 @@
         private System.Windows.Forms.Button Save;
         private System.Windows.Forms.Label Date;
         private System.Windows.Forms.ListBox List1;
+        private System.Windows.Forms.Button Delete;
     }
 }
 
