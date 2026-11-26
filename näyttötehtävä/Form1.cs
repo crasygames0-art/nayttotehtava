@@ -1,5 +1,6 @@
 ﻿using System;
 using System.IO;
+using System.Linq;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -25,7 +26,29 @@ namespace näyttötehtävä
                 }
             }
 
-      
+            if (File.Exists("paivat.txt"))
+            {
+                foreach (string rivi in File.ReadAllLines("paivat.txt"))
+                {
+                    Calendar.AddBoldedDate(DateTime.Parse(rivi));
+                }
+
+                Calendar.UpdateBoldedDates();
+            }
+
+        }
+        private void Savelist()
+        {
+            File.WriteAllLines("merkinnat.txt", List1.Items.Cast<string>().ToArray());
+        }
+
+        private void TallennaBoldatutPaivat()
+        {
+            string[] paivat = Calendar.BoldedDates
+                .Select(d => d.ToShortDateString())
+                .ToArray();
+
+            File.WriteAllLines("paivat.txt", paivat);
         }
 
         private void Calendar_DateChanged(object sender, DateRangeEventArgs e)
@@ -50,6 +73,8 @@ namespace näyttötehtävä
             Calendar.UpdateBoldedDates();
 
             File.WriteAllLines("merkinnat.txt", List1.Items.Cast<string>().ToArray());
+            Savelist();
+            TallennaBoldatutPaivat();
         }
 
         private void Date_Click(object sender, EventArgs e)
@@ -90,6 +115,8 @@ namespace näyttötehtävä
             }
 
             List1.Items.RemoveAt(List1.SelectedIndex);
+            Savelist() ;
+            TallennaBoldatutPaivat();
         }
 
 
