@@ -1,4 +1,5 @@
 ﻿using System;
+using System.IO;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -16,6 +17,15 @@ namespace näyttötehtävä
         {
             InitializeComponent();
 
+            if (File.Exists("merkinnat.txt"))
+            {
+                foreach (string rivi in File.ReadAllLines("merkinnat.txt"))
+                {
+                    List1.Items.Add(rivi);
+                }
+            }
+
+      
         }
 
         private void Calendar_DateChanged(object sender, DateRangeEventArgs e)
@@ -38,6 +48,8 @@ namespace näyttötehtävä
             DateTime selectedDate = Calendar.SelectionStart.Date;
             Calendar.AddBoldedDate(selectedDate);
             Calendar.UpdateBoldedDates();
+
+            File.WriteAllLines("merkinnat.txt", List1.Items.Cast<string>().ToArray());
         }
 
         private void Date_Click(object sender, EventArgs e)
@@ -54,7 +66,32 @@ namespace näyttötehtävä
 
         private void Delete_Click(object sender, EventArgs e)
         {
+            if (List1.SelectedIndex == -1) return;
+
+            string item = List1.SelectedItem.ToString();
+            string dateText = item.Substring(item.IndexOf('(') + 1, item.IndexOf(')') - item.IndexOf('(') - 1);
+
+            int sameDateCount = 0;
+
+            foreach (string other in List1.Items)
+            {
+                if (other.Contains("(" + dateText + ")"))
+                {
+                    sameDateCount++;
+                }
+            }
+
+
+            if (sameDateCount == 1)
+            {
+                DateTime date = DateTime.Parse(dateText);
+                Calendar.RemoveBoldedDate(date);
+                Calendar.UpdateBoldedDates();
+            }
+
             List1.Items.RemoveAt(List1.SelectedIndex);
         }
+
+
     }
 }
