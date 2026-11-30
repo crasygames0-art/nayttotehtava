@@ -1,4 +1,6 @@
 <Solution>
-  <Project Path="kalenterisetup/kalenterisetup.vdproj" Type="Installer" />
+  <Project Path="kalenterisetup/kalenterisetup.vdproj" Type="Installer">
+    <Build />
+  </Project>
   <Project Path="näyttötehtävä/näyttötehtävä.csproj" Id="f3b4091e-703a-4519-87c5-e7a0d6fd84fa" />
 </Solution>

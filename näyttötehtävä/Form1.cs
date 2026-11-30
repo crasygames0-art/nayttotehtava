@@ -5,50 +5,115 @@ using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
 using System.Drawing;
-using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using System.Globalization;
+using System.Xml.Serialization.Configuration;
 
 namespace näyttötehtävä
 {
     public partial class Form1 : Form
     {
+
+
+        private static readonly string DataKansio = Path.Combine(
+        Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData),
+        "Kalenteri");
+
+        private static readonly string MerkinnatTiedosto = Path.Combine(DataKansio, "merkinnat.txt");
+        private static readonly string PaivatTiedosto = Path.Combine(DataKansio, "paivat.txt");
+
+        private static readonly string DataKansio = Path.Combine(
+        Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
+        "Kalenteri");
         public Form1()
         {
             InitializeComponent();
+                  
+            Directory.CreateDirectory(DataKansio);
 
-            if (File.Exists("merkinnat.txt"))
-            {
-                foreach (string rivi in File.ReadAllLines("merkinnat.txt"))
+            if (!File.Exists(MerkinnatTiedosto))
+                File.Create(MerkinnatTiedosto).Dispose();
+
+            if (!File.Exists(PaivatTiedosto))
+                File.Create(PaivatTiedosto).Dispose();
+
+            string kansio = Path.Combine(
+            Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
+            "OSAO",
+            "Kalenteri");
+
+            Directory.CreateDirectory(kansio);
+
+            string polku = Path.Combine(kansio, "merkinnat.txt");
+
+
+
+            LataaMerkinnat();
+            LataaBoldatutPaivat();
+
+            Savelist();
+
+
+
+        }
+
+        private void LataaMerkinnat()
+        {
+
+
+
+            foreach (String rivi in File.ReadAllLines(MerkinnatTiedosto))
                 {
-                    List1.Items.Add(rivi);
+                    if (!string.IsNullOrWhiteSpace(rivi))
+                    {
+                        List1.Items.Add(rivi);
+                    }
                 }
+            
+
+        }
+
+        private void LataaBoldatutPaivat()
+        {
+            if (!File.Exists(PaivatTiedosto))
+            {
+                return;
             }
 
-            if (File.Exists("paivat.txt"))
+            foreach (string rivi in File.ReadAllLines(PaivatTiedosto))
             {
-                foreach (string rivi in File.ReadAllLines("paivat.txt"))
+                if (DateTime.TryParseExact(
+                    rivi,
+                    "yyyy-MM-dd",
+                    CultureInfo.InvariantCulture,
+                    DateTimeStyles.None,
+                    out DateTime paiva))
                 {
-                    Calendar.AddBoldedDate(DateTime.Parse(rivi));
+                    Calendar.AddBoldedDate(paiva);
                 }
-
-                Calendar.UpdateBoldedDates();
             }
-
+            Calendar.UpdateBoldedDates();
         }
         private void Savelist()
         {
-            File.WriteAllLines("merkinnat.txt", List1.Items.Cast<string>().ToArray());
+            string[] rivit = List1.Items
+                .Cast<string>()
+                .ToArray();
+
+            File.WriteAllLines(MerkinnatTiedosto, rivit);
         }
 
         private void TallennaBoldatutPaivat()
         {
+            Directory.CreateDirectory(DataKansio);
+
             string[] paivat = Calendar.BoldedDates
-                .Select(d => d.ToShortDateString())
+                .Select(d => d.ToString("yyyy-MM-dd"))
                 .ToArray();
 
-            File.WriteAllLines("paivat.txt", paivat);
+            File.WriteAllLines(PaivatTiedosto, paivat);
         }
 
         private void Calendar_DateChanged(object sender, DateRangeEventArgs e)
@@ -65,14 +130,24 @@ namespace näyttötehtävä
 
         private void Save_Click(object sender, EventArgs e)
         {
-            List1.Items.Add(txtbox.Text + "  (" + Date.Text + ")");
-            txtbox.Clear();
+            if (string.IsNullOrWhiteSpace(txtbox.Text))
+            {
+                return;
+            }
 
             DateTime selectedDate = Calendar.SelectionStart.Date;
+
+            List1.Items.Add(
+                txtbox.Text + "  (" +
+                selectedDate.ToString("yyyy-MM-dd") + ")");
+
+
+            txtbox.Clear();
+
             Calendar.AddBoldedDate(selectedDate);
             Calendar.UpdateBoldedDates();
 
-            File.WriteAllLines("merkinnat.txt", List1.Items.Cast<string>().ToArray());
+
             Savelist();
             TallennaBoldatutPaivat();
         }
@@ -87,7 +162,6 @@ namespace näyttötehtävä
 
         }
 
-        string date = "";
 
         private void Delete_Click(object sender, EventArgs e)
         {
@@ -109,9 +183,12 @@ namespace näyttötehtävä
 
             if (sameDateCount == 1)
             {
-                DateTime date = DateTime.Parse(dateText);
-                Calendar.RemoveBoldedDate(date);
-                Calendar.UpdateBoldedDates();
+                if (DateTime.TryParse(dateText, out DateTime paiva))
+                {
+                    Calendar.RemoveBoldedDate(paiva);
+                    Calendar.UpdateBoldedDates();
+                }
+
             }
 
             List1.Items.RemoveAt(List1.SelectedIndex);
