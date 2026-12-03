@@ -21,3 +21,5 @@ C# ja Windows Forms Kalenteri sovellus. Voit lisätä kalenterin valitulle päiv
 - C#
 - Windows Forms
 - Tiedostotallennus
+## Vuokaavio
+![Kalenterin vuokaavio](tehtava kaavio.drawio.png)
