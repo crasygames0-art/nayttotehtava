@@ -23,3 +23,16 @@ C# ja Windows Forms Kalenteri sovellus. Voit lisätä kalenterin valitulle päiv
 - Tiedostotallennus
 ## Vuokaavio
 ![Kalenterin vuokaavio](tehtava-kaavio.drawio.jpg)
+
+## Koodin pääkohdat
+
+- Tiedot tallennetaan tiedostoihin `merkinnat.txt` ja `paivat.txt`.
+- Ohjelma lataa tallennetut tiedot käynnistyessä.
+- `Save_Click` lisää muistutuksen ja lihavoi päivän.
+- `Delete_Click` poistaa muistutuksen ja poistaa lihavoinnin, jos päivällä ei ole muita muistutuksia.
+
+## Jatkokehitysideat
+
+## Jatkokehitysideat
+- Hälytykset ja kellonaika
+- Haku ja päiväkohtainen suodatus
