@@ -3,11 +3,11 @@
   "WorkspaceRootPath": "C:\\Users\\s5lele01\\source\\repos\\n\u00E4ytt\u00F6teht\u00E4v\u00E4\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{F3B4091E-703A-4519-87C5-E7A0D6FD84FA}|n\u00E4ytt\u00F6teht\u00E4v\u00E4\\n\u00E4ytt\u00F6teht\u00E4v\u00E4.csproj|C:\\Users\\s5lele01\\source\\repos\\n\u00E4ytt\u00F6teht\u00E4v\u00E4\\n\u00E4ytt\u00F6teht\u00E4v\u00E4\\form1.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "AbsoluteMoniker": "D:0:0:{F3B4091E-703A-4519-87C5-E7A0D6FD84FA}|n\u00E4ytt\u00F6teht\u00E4v\u00E4\\n\u00E4ytt\u00F6teht\u00E4v\u00E4.csproj|c:\\users\\s5lele01\\source\\repos\\n\u00E4ytt\u00F6teht\u00E4v\u00E4\\n\u00E4ytt\u00F6teht\u00E4v\u00E4\\form1.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{F3B4091E-703A-4519-87C5-E7A0D6FD84FA}|n\u00E4ytt\u00F6teht\u00E4v\u00E4\\n\u00E4ytt\u00F6teht\u00E4v\u00E4.csproj|solutionrelative:n\u00E4ytt\u00F6teht\u00E4v\u00E4\\form1.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{F3B4091E-703A-4519-87C5-E7A0D6FD84FA}|n\u00E4ytt\u00F6teht\u00E4v\u00E4\\n\u00E4ytt\u00F6teht\u00E4v\u00E4.csproj|c:\\users\\s5lele01\\source\\repos\\n\u00E4ytt\u00F6teht\u00E4v\u00E4\\n\u00E4ytt\u00F6teht\u00E4v\u00E4\\form1.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
+      "AbsoluteMoniker": "D:0:0:{F3B4091E-703A-4519-87C5-E7A0D6FD84FA}|n\u00E4ytt\u00F6teht\u00E4v\u00E4\\n\u00E4ytt\u00F6teht\u00E4v\u00E4.csproj|C:\\Users\\s5lele01\\source\\repos\\n\u00E4ytt\u00F6teht\u00E4v\u00E4\\n\u00E4ytt\u00F6teht\u00E4v\u00E4\\form1.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
       "RelativeMoniker": "D:0:0:{F3B4091E-703A-4519-87C5-E7A0D6FD84FA}|n\u00E4ytt\u00F6teht\u00E4v\u00E4\\n\u00E4ytt\u00F6teht\u00E4v\u00E4.csproj|solutionrelative:n\u00E4ytt\u00F6teht\u00E4v\u00E4\\form1.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
     }
   ],
@@ -26,9 +26,9 @@
               "Title": "Form1.cs",
               "DocumentMoniker": "C:\\Users\\s5lele01\\source\\repos\\n\u00E4ytt\u00F6teht\u00E4v\u00E4\\n\u00E4ytt\u00F6teht\u00E4v\u00E4\\Form1.cs",
               "RelativeDocumentMoniker": "n\u00E4ytt\u00F6teht\u00E4v\u00E4\\Form1.cs",
-              "ToolTip": "C:\\Users\\s5lele01\\source\\repos\\n\u00E4ytt\u00F6teht\u00E4v\u00E4\\n\u00E4ytt\u00F6teht\u00E4v\u00E4\\Form1.cs*",
-              "RelativeToolTip": "n\u00E4ytt\u00F6teht\u00E4v\u00E4\\Form1.cs*",
-              "ViewState": "AgIAAAkAAAAAAAAAAAAAACsAAAATAAAAAAAAAA==",
+              "ToolTip": "C:\\Users\\s5lele01\\source\\repos\\n\u00E4ytt\u00F6teht\u00E4v\u00E4\\n\u00E4ytt\u00F6teht\u00E4v\u00E4\\Form1.cs",
+              "RelativeToolTip": "n\u00E4ytt\u00F6teht\u00E4v\u00E4\\Form1.cs",
+              "ViewState": "AgIAAKoAAAAAAAAAAAAAAMcAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-11-12T07:55:19.337Z",
               "IsPinned": true,
@@ -44,11 +44,10 @@
               "Title": "Form1.cs [Design]",
               "DocumentMoniker": "C:\\Users\\s5lele01\\source\\repos\\n\u00E4ytt\u00F6teht\u00E4v\u00E4\\n\u00E4ytt\u00F6teht\u00E4v\u00E4\\Form1.cs",
               "RelativeDocumentMoniker": "n\u00E4ytt\u00F6teht\u00E4v\u00E4\\Form1.cs",
-              "ToolTip": "C:\\Users\\s5lele01\\source\\repos\\n\u00E4ytt\u00F6teht\u00E4v\u00E4\\n\u00E4ytt\u00F6teht\u00E4v\u00E4\\Form1.cs [Design]*",
-              "RelativeToolTip": "n\u00E4ytt\u00F6teht\u00E4v\u00E4\\Form1.cs [Design]*",
+              "ToolTip": "C:\\Users\\s5lele01\\source\\repos\\n\u00E4ytt\u00F6teht\u00E4v\u00E4\\n\u00E4ytt\u00F6teht\u00E4v\u00E4\\Form1.cs [Design]",
+              "RelativeToolTip": "n\u00E4ytt\u00F6teht\u00E4v\u00E4\\Form1.cs [Design]",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-12T07:52:28.575Z",
-              "EditorCaption": " [Design]"
+              "WhenOpened": "2026-11-12T07:52:28.575Z"
             }
           ]
         }

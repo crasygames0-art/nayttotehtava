@@ -17,9 +17,7 @@ namespace näyttötehtävä
     {
 
 
-        private static readonly string DataKansio = Path.Combine(
-        Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData),
-        "Kalenteri");
+
 
         private static readonly string MerkinnatTiedosto = Path.Combine(DataKansio, "merkinnat.txt");
         private static readonly string PaivatTiedosto = Path.Combine(DataKansio, "paivat.txt");
@@ -50,8 +48,8 @@ namespace näyttötehtävä
 
 
 
-            LataaMerkinnat();
-            LataaBoldatutPaivat();
+            Savechanges();
+            Savebolded();
 
             Savelist();
 
@@ -59,7 +57,7 @@ namespace näyttötehtävä
 
         }
 
-        private void LataaMerkinnat()
+        private void Savechanges()
         {
 
 
@@ -75,7 +73,7 @@ namespace näyttötehtävä
 
         }
 
-        private void LataaBoldatutPaivat()
+        private void Savebolded()
         {
             if (!File.Exists(PaivatTiedosto))
             {
@@ -105,7 +103,7 @@ namespace näyttötehtävä
             File.WriteAllLines(MerkinnatTiedosto, rivit);
         }
 
-        private void TallennaBoldatutPaivat()
+        private void Downloadbolded()
         {
             Directory.CreateDirectory(DataKansio);
 
@@ -149,7 +147,7 @@ namespace näyttötehtävä
 
 
             Savelist();
-            TallennaBoldatutPaivat();
+            Downloadbolded();
         }
 
         private void Date_Click(object sender, EventArgs e)
@@ -193,7 +191,7 @@ namespace näyttötehtävä
 
             List1.Items.RemoveAt(List1.SelectedIndex);
             Savelist() ;
-            TallennaBoldatutPaivat();
+            Downloadbolded();
         }
 
 
